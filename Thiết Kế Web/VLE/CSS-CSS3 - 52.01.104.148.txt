@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS/CSS3 - Bài tập Thiết kế Web</title>
+<style>
+/* ===== Khung chung ===== */
+.page { font-family: Arial, sans-serif; max-width: 1240px; margin: 0 auto; padding: 16px; color: #222; }
+.page > h1 { text-align: center; }
+.bai { border: 2px solid #345; border-radius: 8px; margin: 28px 0; overflow: hidden; }
+.bai > .tieude { background: #345; color: #fff; padding: 10px 16px; font-weight: bold; }
+.bai > .noidung { padding: 16px; overflow: hidden; }
+.ghichu { font-size: 13px; color: #666; margin-top: 8px; }
+
+/* ===== BÀI 1 (2.1.1): Internal + Inline ===== */
+.b1 { background-color: lightblue; padding: 12px; margin-bottom: 12px; }
+.b1 h1 { color: white; text-align: center; }
+.b1 p  { font-family: verdana; font-size: 20px; }
+
+/* ===== BÀI 2 (2.1.2): border-style ===== */
+.b2 p.dotted { border-style: dotted; color: #00f; }
+.b2 p.dashed { border-style: dashed; }
+.b2 p.solid  { border-style: solid; }
+.b2 p.double { border-style: double; }
+.b2 p.groove { border-style: groove; color: pink; }
+.b2 p.ridge  { border-style: ridge; }
+.b2 p.inset  { border-style: inset; color: red; }
+.b2 p.outset { border-style: outset; }
+.b2 p.none   { border-style: none; }
+
+/* ===== BÀI 3 (2.1.5): 3 div lồng nhau ===== */
+.b3 .outside { border: 5px dotted blue; border-radius: 25px; padding: 25px; max-width: 520px; margin: 0 auto; }
+.b3 .middle  { border: 3px dashed red; border-radius: 20px; padding: 25px; }
+.b3 .inner   { border: 3px solid green; border-radius: 10px; padding: 20px; text-align: center; font-size: 28px; }
+
+/* ===== BÀI 4 (2.1.6): Định dạng hỗn hợp ===== */
+.b4 { background: #EEE; line-height: 1.5em; font-size: 24pt; padding: 12px; }
+.b4 .lang { border: 1px solid #AAA; border-radius: 20pt; background: #CCC; padding: 10pt 5pt; }
+
+/* ===== BÀI 5 (2.3.1): Menu ngang một cấp ===== */
+.b5 h1 { text-align: center; color: #F00; font-family: Arial; }
+.b5 .menu { max-width: 1200px; height: 50px; margin: auto; background-color: #CCC; overflow: hidden; }
+.b5 .menu ul { padding: 0; margin: 0; list-style: none; }
+.b5 .menu ul li { float: left; }
+.b5 .menu ul li a {
+  text-decoration: none; padding: 0 20px; font-family: Arial;
+  color: #000; font-size: 14px; line-height: 50px; display: block;
+}
+.b5 .menu ul li a:hover {
+  background-color: #333; color: #FFF; line-height: 48px; border-bottom: 2px solid #F00;
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>CSS / CSS3 – Bài tập Thiết kế Web</h1>
+
+  <!-- BÀI 1 -->
+  <section class="bai">
+    <div class="tieude">Bài 1 – 2.1.1. Sử dụng CSS (Internal &amp; Inline)</div>
+    <div class="noidung">
+      <div class="b1">
+        <h1>My First CSS Example</h1>
+        <p>This is paragraph</p>
+      </div>
+      <div class="b1">
+        <h1 style="color:red;">FIT, HCMUE</h1>
+        <h1 style="color:tomato;">Computer Science</h1>
+        <p style="color:blue; font-size:20px;">280 An Duong Vuong St.</p>
+      </div>
+      <p class="ghichu">External: <code>&lt;link rel="stylesheet" href="style.css"&gt;</code></p>
+    </div>
+  </section>
+
+  <!-- BÀI 2 -->
+  <section class="bai">
+    <div class="tieude">Bài 2 – 2.1.2. Khung viền (border)</div>
+    <div class="noidung b2">
+      <h3>The border-style Property</h3>
+      <p>This property specifies what kind of border to display:</p>
+      <p class="dotted">A dotted border.</p>
+      <p class="dashed">A dashed border.</p>
+      <p class="solid">A solid border.</p>
+      <p class="double">A double border.</p>
+      <p class="groove">A groove border.</p>
+      <p class="ridge">A ridge border.</p>
+      <p class="inset">A inset border.</p>
+      <p class="outset">A outset border.</p>
+      <p class="none">No border.</p>
+    </div>
+  </section>
+
+  <!-- BÀI 3 -->
+  <section class="bai">
+    <div class="tieude">Bài 3 – 2.1.5. Các kiểu định dạng khung viền</div>
+    <div class="noidung b3">
+      <div class="outside">
+        <div class="middle">
+          <div class="inner">I am heavily packed &lt;DIV&gt;</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÀI 4 -->
+  <section class="bai">
+    <div class="tieude">Bài 4 – 2.1.6. Định dạng hỗn hợp</div>
+    <div class="noidung">
+      <div class="b4">
+        Programming languages like
+        <span class="lang">PHP</span>,
+        <span class="lang">JavaScript</span>,
+        <span class="lang">C#</span> and
+        <span class="lang">Java</span> are general-purpose.
+      </div>
+    </div>
+  </section>
+
+  <!-- BÀI 5 -->
+  <section class="bai">
+    <div class="tieude">Bài 5 – 2.3.1. Menu ngang một cấp</div>
+    <div class="noidung b5">
+      <h1>MINH HỌA MENU NGANG - MỘT CẤP</h1>
+      <div class="menu">
+        <ul>
+          <li><a href="#">Trang chủ</a></li>
+          <li><a href="#">Giới thiệu</a></li>
+          <li><a href="#">Dự án</a></li>
+          <li><a href="#">Sản phẩm</a></li>
+          <li><a href="#">Dịch vụ</a></li>
+          <li><a href="#">Tin tức</a></li>
+          <li><a href="#">Liên hệ</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

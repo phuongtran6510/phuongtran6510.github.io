@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài tập Thiết kế Web - Chương 1</title>
+  <style>
+    body { font-family: "Times New Roman", serif; max-width: 800px; margin: 0 auto; padding: 16px; }
+    .bai { border-bottom: 3px double #888; padding-bottom: 24px; margin-bottom: 28px; }
+    .khung { border: 2px solid #333; padding: 12px 20px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #555; padding: 6px 10px; text-align: center; }
+    th { background: #777; color: #fff; }
+  </style>
+</head>
+<body>
+
+<!-- ===================== BÀI 1 ===================== -->
+<section class="bai">
+  <h2>Bài 1 (1.2.3): Phối hợp các loại canh lề</h2>
+  <!-- Canh lề: center = giữa, right = phải, left = trái (mặc định) -->
+  <h1 align="center">This is a heading h1</h1>
+  <h2 align="left">This is a heading h2</h2>
+  <h3 align="right">This is a heading h3</h3>
+  <h4 align="center">This is a heading h4</h4>
+  <h5 align="left">This is a heading h5</h5>
+  <h6 align="right">This is a heading h6</h6>
+</section>
+
+<!-- ===================== BÀI 2 ===================== -->
+<section class="bai">
+  <h2>Bài 2 (1.2.4): Định dạng tổng hợp</h2>
+  <div class="khung">
+    <!-- Tiêu đề: in đậm, canh giữa -->
+    <h2 align="center"><b>CÔ HÁI MƠ</b></h2>
+
+    <!-- Thẻ pre giữ nguyên xuống dòng, không bị rớt dòng khi thu nhỏ cửa sổ -->
+    <pre><i>Chiều xuống bên rặng mơ già,</i>
+<i><u>Cô em hái trái, nắng sa vai gầy,</u></i>
+Gió đưa hương ngọt về đây,
+Giỏ mơ vàng óng, <b>Cô hái mơ</b> cười.</pre>
+
+    <p><u>Tác giả</u>: <s>Vô danh</s></p>
+  </div>
+</section>
+
+<!-- ===================== BÀI 3 ===================== -->
+<section class="bai">
+  <h2>Bài 3 (1.2.5): Chỉ số trên, chỉ số dưới</h2>
+  <div class="khung">
+    <b>Văn bản có chỉ số trên/dưới</b><br>
+    <!-- sup = chỉ số trên, sub = chỉ số dưới -->
+    AX<sup>2</sup> + BX + C = 0<br>
+    Hôm nay thời tiết: 35<sup>o</sup>C<br>
+    H<sub>2</sub>SO<sub>4</sub> + BaCl<sub>2</sub>
+  </div>
+</section>
+
+<!-- ===================== BÀI 4 ===================== -->
+<section class="bai">
+  <h2>Bài 4 (1.2.6): Ký tự đặc biệt</h2>
+  <h3>Các ký tự đặc biệt</h3>
+  <p>
+    Bản quyền: &copy;<br>
+    Thương hiệu: &trade;<br>
+    Thương hiệu đã đăng ký: HIENLTH&reg;<br>
+    &sect;1. HTML<br>
+    &sect;2. CSS
+  </p>
+
+  <h3>Bảng 1.1. Bảng mã HTML Entity</h3>
+  <table>
+    <tr><th>Ký tự</th><th>Mã tên</th><th>Mã số</th></tr>
+    <!-- &amp; dùng để hiển thị chữ "&" ra màn hình -->
+    <tr><td>&copy;</td><td>&amp;copy;</td><td>&amp;#169;</td></tr>
+    <tr><td>&trade;</td><td>&amp;trade;</td><td>&amp;#153;</td></tr>
+    <tr><td>&reg;</td><td>&amp;reg;</td><td>&amp;#174;</td></tr>
+    <tr><td>&quot;</td><td>&amp;quot;</td><td>&amp;#34;</td></tr>
+    <tr><td>Khoảng trắng</td><td>&amp;nbsp;</td><td>&amp;#160;</td></tr>
+    <tr><td>&sect;</td><td>&amp;sect;</td><td>&amp;#167;</td></tr>
+    <tr><td>&cent;</td><td>&amp;cent;</td><td>&amp;#162;</td></tr>
+    <tr><td>&pound;</td><td>&amp;pound;</td><td>&amp;#163;</td></tr>
+    <tr><td>&Delta;</td><td>&amp;Delta;</td><td>&amp;#916;</td></tr>
+    <tr><td>&alpha;</td><td>&amp;alpha;</td><td>&amp;#945;</td></tr>
+    <tr><td>&Phi;</td><td>&amp;Phi;</td><td>&amp;#934;</td></tr>
+  </table>
+</section>
+
+<!-- ===================== BÀI 5 ===================== -->
+<section class="bai">
+  <h2>Bài 5 (1.3.1): TodoList</h2>
+  <!-- Tên tập tin: todo.html | Tiêu đề trang: TODO List -->
+  <h1>My TODO List</h1>
+  <!-- ul = danh sách không thứ tự, &ndash; = dấu gạch nối dài -->
+  <ul>
+    <li>Learn HTML</li>
+    <li>Learn CSS</li>
+    <li>Design layout web</li>
+    <li>Prepare birthday &ndash; party</li>
+  </ul>
+</section>
+
+</body>
+</html>

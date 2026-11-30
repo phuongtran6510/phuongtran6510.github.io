@@ -1,0 +1,199 @@
+=====================================================
+  BÀI TẬP JAVASCRIPT / JQUERY (5 bài)
+  Mỗi bài là 1 file index.html độc lập, copy và chạy.
+=====================================================
+
+
+-----------------------------------------------------
+BÀI 1 (JS) - Tính lãi suất ngân hàng (lãi đơn)  [mục 3.1.1]
+-----------------------------------------------------
+Công thức: Tổng tiền = Gốc + Gốc * Lãi suất% * n
+
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Lãi suất</title></head>
+<body>
+<script>
+  let tienVay = parseFloat(prompt("Nhập số tiền vay (triệu đồng):"));
+  let laiSuat = parseFloat(prompt("Nhập lãi suất (%/năm):"));
+  let n = parseInt(prompt("Nhập số năm:"));
+
+  let tienLaiMoiNam = tienVay * laiSuat / 100;
+  let tongTien = tienVay + n * tienLaiMoiNam;
+
+  alert("Sau " + n + " năm, số tiền phải trả là: " + tongTien + " triệu đồng");
+</script>
+</body>
+</html>
+
+
+-----------------------------------------------------
+BÀI 2 (JS) - Kiểm tra năm nhuận  [mục 3.1.2]
+-----------------------------------------------------
+Quy tắc: chia hết cho 400, hoặc chia hết cho 4 mà không chia hết cho 100.
+
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Năm nhuận</title></head>
+<body>
+<script>
+  let year = parseInt(prompt("Nhập vào năm cần kiểm tra:"));
+
+  let isLeapYear = false;
+  if ((year % 400 == 0) || (year % 4 == 0 && year % 100 != 0)) {
+      isLeapYear = true;
+  }
+
+  if (isLeapYear) {
+      alert(year + ": năm nhuận");
+  } else {
+      alert(year + ": năm không nhuận");
+  }
+  // Test: 12 -> nhuận | 13 -> không | 2100 -> không | 2000 -> nhuận
+</script>
+</body>
+</html>
+
+
+-----------------------------------------------------
+BÀI 3 (JS) - Tra cứu giá hoa quả (switch-case + getElementById)  [mục 3.2.2]
+-----------------------------------------------------
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Giá hoa quả</title>
+  <style>
+    .box { width: 350px; border: 1px solid #333; padding: 10px; }
+    #ten_hoa_qua { width: 200px; }
+  </style>
+</head>
+<body>
+<div class="box">
+  <h2>Giá hoa quả</h2>
+  <input type="text" id="ten_hoa_qua" placeholder="Nhập tên hoa quả">
+  <button onclick="xemGia()">Xem giá</button>
+  <p id="ket_qua"></p>
+</div>
+
+<script>
+  function xemGia() {
+    let ten = document.getElementById("ten_hoa_qua").value.trim();
+    let kq = "";
+
+    switch (ten.toLowerCase()) {
+      case "ổi":
+      case "dưa hấu":
+        kq = "20000 VNĐ/kg"; break;
+      case "táo":
+        kq = "30000 VNĐ/kg"; break;
+      case "cam":
+      case "chôm chôm":
+        kq = "40000 VNĐ/kg"; break;
+      case "măng cụt":
+        kq = "50000 VNĐ/kg"; break;
+      default:
+        kq = "Tìm không thấy";
+    }
+    document.getElementById("ket_qua").innerHTML = kq;
+  }
+</script>
+</body>
+</html>
+
+
+-----------------------------------------------------
+BÀI 4 (jQuery) - Menu hai cấp ẩn/hiện (slideToggle)  [mục 4.2.2]
+-----------------------------------------------------
+Click vào thể loại -> menu con xổ xuống, click lần nữa -> ẩn đi.
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Menu hai cấp</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    .menu_theloai {
+      display: block; background: #ddd; font-weight: bold;
+      padding: 8px; margin-top: 3px; width: 200px; cursor: pointer;
+    }
+    .menu_nhom { background: #444; width: 200px; }
+    .menu_nhom a {
+      display: block; color: #fff; padding: 6px 8px; text-decoration: none;
+    }
+    .menu_nhom a:hover { background: #666; }
+  </style>
+</head>
+<body>
+
+<div class="menu_theloai">Đời sống</div>
+<div class="menu_nhom">
+  <a href="?idTL=15">Hoa hậu</a>
+  <a href="?idTL=16">Nghệ sĩ</a>
+  <a href="?idTL=17">Mỹ thuật</a>
+</div>
+
+<div class="menu_theloai">Giải trí</div>
+<div class="menu_nhom">
+  <a href="?idTL=18">Âm nhạc</a>
+  <a href="?idTL=19">Thời trang</a>
+  <a href="?idTL=20">Điện ảnh</a>
+</div>
+
+<div class="menu_theloai">Thể thao</div>
+<div class="menu_nhom">
+  <a href="?idTL=21">Bóng đá</a>
+  <a href="?idTL=22">Tennis</a>
+  <a href="?idTL=23">Các môn khác</a>
+</div>
+
+<script>
+  $(document).ready(function () {
+    // cho tất cả các menu_nhom ẩn đi
+    $(".menu_nhom").hide();
+
+    // gán sự kiện click lên menu_theloai thì hiển thị menu nhóm
+    $(".menu_theloai").click(function () {
+      $(this).next(".menu_nhom").slideToggle();
+    });
+  });
+</script>
+</body>
+</html>
+
+
+-----------------------------------------------------
+BÀI 5 (jQuery UI) - Datepicker cho ô nhập ngày/tháng  [mục 4.3.1]
+-----------------------------------------------------
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Datepicker</title>
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+</head>
+<body>
+  <p>Chọn ngày: <input type="text" id="date"></p>
+
+  <script>
+    $(document).ready(function () {
+      $("#date").datepicker({
+        dateFormat: "dd-mm-yy",   // định dạng ngày-tháng-năm
+        minDate: -14,             // lùi tối đa 14 ngày
+        maxDate: 14,              // tiến tối đa 14 ngày
+        changeMonth: true,        // hiện ô chọn tháng
+        changeYear: true          // hiện ô chọn năm
+      });
+    });
+  </script>
+</body>
+</html>
+
+=====================================================
+HẾT
+=====================================================
